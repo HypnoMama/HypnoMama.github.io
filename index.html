@@ -1,242 +1,469 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Sarah Hermsen</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" type="text/css" href="./styles.css">
-  <link href="https://fonts.googleapis.com/css?family=Raleway:400,700" rel="stylesheet">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ" crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarah Hermsen | Web & App Developer</title>
+  <meta name="description" content="Victoria, BC web and app developer. Sarah Hermsen builds websites, Shopify stores, mobile apps and AI tools. Flutter, Wix, Shopify, AI, JavaScript, Python, C++, C#, React and more.">
+  <meta property="og:title" content="Sarah Hermsen | Web & App Developer">
+  <meta property="og:description" content="Websites, Shopify stores, Flutter apps and AI tools, built with personality.">
+  <meta name="theme-color" content="#14072a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a855f7'/><stop offset='1' stop-color='%23ff4fd8'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><text x='50%' y='58%' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,sans-serif' font-size='30' fill='white'>SH</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #14072a;
+      --night-2: #1f0d3d;
+      --violet: #a855f7;
+      --electric: #7c3aed;
+      --orchid: #ff4fd8;
+      --lilac: #efe6ff;
+      --haze: #b9a6dc;
+      --sun: #5cc8ff;
+      --mint: #4ff0c3;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      background: var(--night);
+      color: var(--lilac);
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+    h1, h2, h3 { font-family: "Unbounded", sans-serif; line-height: 1.05; letter-spacing: -0.02em; }
+
+    /* ---------- Nav ---------- */
+    nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s; }
+    nav.scrolled { background: rgba(20,7,42,.75); backdrop-filter: blur(14px); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .mark { font-family: "Unbounded"; font-weight: 800; font-size: 1.05rem; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .mark i { width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, var(--violet), var(--orchid)); display: inline-block; animation: spin 8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .links { display: flex; gap: 6px; list-style: none; }
+    .links a { text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: .95rem; color: var(--haze); transition: color .2s, background .2s; }
+    .links a:hover { color: #fff; background: rgba(168,85,247,.18); }
+    .links .cta { background: var(--lilac); color: var(--night); font-weight: 600; }
+    .links .cta:hover { background: var(--sun); color: var(--night); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+    #blob { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+    .grain { position: absolute; inset: 0; z-index: -1; opacity: .18; pointer-events: none;
+      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.6'/></svg>"); }
+    .hero .wrap { width: 100%; padding-top: 72px; }
+    .hello { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; font-size: 1.2rem; margin-bottom: 26px; }
+    .hello b { color: #fff; font-weight: 600; }
+    .pill { display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px 8px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; color: #fff;
+      background: linear-gradient(var(--night-2), var(--night-2)) padding-box, linear-gradient(120deg, var(--sun), var(--violet), var(--orchid), var(--sun)) border-box;
+      border: 2px solid transparent; background-size: 100% 100%, 300% 100%; animation: border-run 5s linear infinite; }
+    @keyframes border-run { to { background-position: 0 0, 300% 0; } }
+    .live { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(79,240,195,.7); animation: ping 1.8s ease-out infinite; }
+    @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(79,240,195,0); } 100% { box-shadow: 0 0 0 0 rgba(79,240,195,0); } }
+    .hey { color: #e6dcff; text-shadow: 0 1px 12px rgba(20,7,42,.6); }
+    .wave { display: inline-block; transform-origin: 70% 75%; animation: wave 2.6s ease-in-out infinite; }
+    @keyframes wave { 0%,60%,100% { transform: rotate(0); } 10%,30% { transform: rotate(16deg); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } }
+    .sparkle { position: relative; color: #fff; font-weight: 600; background: linear-gradient(90deg, var(--sun), var(--orchid), var(--sun)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 3s linear infinite; }
+    .sparkle::before, .sparkle::after { content: "✦"; position: absolute; font-size: .65em; color: var(--sun); -webkit-text-fill-color: var(--sun); animation: twinkle 2s ease-in-out infinite; }
+    .sparkle::before { top: -.55em; right: -.7em; }
+    .sparkle::after { bottom: -.35em; left: -.6em; font-size: .5em; color: var(--orchid); -webkit-text-fill-color: var(--orchid); animation-delay: 1s; }
+    @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(90deg); } }
+    .name {
+      font-size: clamp(2.9rem, 11vw, 9.5rem);
+      font-weight: 800;
+      line-height: .92;
+      letter-spacing: -0.04em;
+      background: linear-gradient(100deg, #fff 0%, #fff 40%, var(--orchid) 55%, var(--violet) 70%, #fff 85%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: sheen 7s ease-in-out infinite;
+    }
+    @keyframes sheen { 0%,100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+    .builds { margin-top: 34px; font-family: "Unbounded"; font-weight: 400; font-size: clamp(1.2rem, 2.6vw, 2rem); color: #fff; min-height: 2.6em; }
+    .builds .typed { color: var(--sun); }
+    .caret { display: inline-block; width: .08em; height: 1em; background: var(--sun); vertical-align: -0.12em; margin-left: 4px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 40px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 1rem; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn-hot { background: linear-gradient(120deg, var(--electric), var(--orchid)); color: #fff; box-shadow: 0 10px 40px -10px rgba(255,79,216,.7); }
+    .btn-hot:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 50px -10px rgba(255,79,216,.9); }
+    .btn-line { border: 2px solid rgba(239,230,255,.5); color: #fff; }
+    .btn-line:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+    .scroll-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid rgba(239,230,255,.5); border-radius: 20px; }
+    .scroll-hint::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: drop 1.8s ease-in-out infinite; }
+    @keyframes drop { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+    /* ---------- Stack ribbon ---------- */
+    .ribbon { background: var(--sun); color: var(--night); transform: rotate(-2deg); margin: -30px -20px 0; padding: 18px 0; overflow: hidden; position: relative; z-index: 5; box-shadow: 0 20px 60px -20px rgba(92,200,255,.4); }
+    .ribbon.two { background: var(--orchid); color: #fff; transform: rotate(1.5deg); margin-top: -8px; }
+    .track { display: flex; gap: 0; width: max-content; animation: slide 38s linear infinite; }
+    .ribbon.two .track { animation-direction: reverse; animation-duration: 46s; }
+    .track span { font-family: "Unbounded"; font-weight: 600; font-size: 1.35rem; padding: 0 26px; white-space: nowrap; display: flex; align-items: center; gap: 26px; }
+    .track span::after { content: "✦"; font-size: .9rem; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ---------- Sections ---------- */
+    section { padding: 130px 0; position: relative; }
+    .kicker { font-family: "JetBrains Mono", monospace; color: var(--mint); font-size: .95rem; margin-bottom: 18px; }
+    h2 { font-size: clamp(2.2rem, 5.2vw, 4rem); font-weight: 800; color: #fff; max-width: 15ch; }
+    .lede { color: var(--haze); font-size: 1.2rem; max-width: 56ch; margin-top: 22px; }
+
+    /* What I build */
+    .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 64px; }
+    .svc { padding: 30px 26px 34px; border-radius: 26px; background: var(--night-2); border: 1px solid rgba(168,85,247,.25); position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+    .svc::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; filter: blur(50px); opacity: .45; top: -90px; right: -90px; background: var(--c); transition: opacity .3s, transform .5s; }
+    .svc:hover { transform: translateY(-8px) rotate(-1deg); border-color: var(--c); }
+    .svc:hover::before { opacity: .8; transform: scale(1.3); }
+    .svc .glyph { font-size: 2.2rem; line-height: 1; margin-bottom: 26px; display: block; }
+    .svc h3 { font-size: 1.15rem; color: #fff; margin-bottom: 10px; }
+    .svc p { color: var(--haze); font-size: .97rem; position: relative; }
+
+    /* Work */
+    .projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 64px; }
+    .proj { grid-column: span 3; border-radius: 30px; padding: 40px; min-height: 380px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; position: relative; overflow: hidden; color: var(--ink, #fff); background: var(--bg); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+    .proj.wide { grid-column: span 6; min-height: 340px; }
+    .proj.third { grid-column: span 2; }
+    .proj:hover { transform: translateY(-6px) scale(1.01); }
+    .proj .orb { position: absolute; width: 340px; height: 340px; border-radius: 50%; right: -100px; bottom: -120px; background: var(--orb); filter: blur(10px); opacity: .9; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+    .proj:hover .orb { transform: translate(-40px,-30px) scale(1.15); }
+    .proj .kind { font-family: "JetBrains Mono", monospace; font-size: .85rem; opacity: .8; position: relative; }
+    .proj h3 { font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 800; margin: 14px 0 14px; position: relative; max-width: 14ch; }
+    .proj p { position: relative; max-width: 44ch; opacity: .92; }
+    .proj .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; position: relative; }
+    .proj .tags span { font-size: .8rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.18); backdrop-filter: blur(4px); }
+    .proj .go { position: absolute; top: 34px; right: 34px; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; font-size: 1.3rem; transition: transform .3s, background .3s; }
+    .proj:hover .go { transform: rotate(-45deg); background: #fff; color: var(--night); }
+
+    .p-flutter { --bg: linear-gradient(140deg, #2a0f5c, #4c1d95); --orb: radial-gradient(circle at 30% 30%, #60a5fa, #7c3aed 70%); }
+    .p-dmh { --bg: linear-gradient(150deg, #3b0a45, #6b2160); --orb: radial-gradient(circle at 35% 35%, #fde68a, #c084fc 70%); }
+    .p-buds { --bg: linear-gradient(150deg, #0c3b2e, #14532d); --orb: radial-gradient(circle at 35% 35%, #bef264, #22c55e 70%); }
+    .p-charla { --bg: linear-gradient(150deg, #7c2d12, #c2410c); --orb: radial-gradient(circle at 35% 35%, #fde047, #ff4fd8 75%); }
+    .p-savannah { --bg: linear-gradient(150deg, #3f3a36, #7c6a58); --orb: radial-gradient(circle at 35% 35%, #fef3c7, #d6a77a 70%); }
+
+    /* Stack */
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-top: 56px; }
+    .chip { padding: 20px 22px; border-radius: 20px; background: var(--night-2); border: 1px solid rgba(168,85,247,.22); display: flex; flex-direction: column; gap: 4px; transition: transform .25s, background .25s, border-color .25s; }
+    .chip:hover { transform: translateY(-4px) rotate(1.5deg); background: linear-gradient(140deg, rgba(124,58,237,.35), rgba(255,79,216,.25)); border-color: var(--orchid); }
+    .chip b { font-family: "Unbounded"; font-weight: 600; color: #fff; font-size: 1.02rem; }
+    .chip small { color: var(--haze); font-size: .85rem; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1.15fr 1fr; gap: 70px; align-items: center; }
+    .about p { color: var(--haze); margin-top: 20px; max-width: 54ch; }
+    .about p strong { color: #fff; font-weight: 600; }
+    .portrait { aspect-ratio: 1; border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; background: conic-gradient(from 180deg, var(--electric), var(--orchid), var(--sun), var(--mint), var(--electric)); animation: morph 12s ease-in-out infinite, hue 16s linear infinite; position: relative; display: grid; place-items: center; }
+    .portrait::after { content: ""; position: absolute; inset: 14px; border-radius: inherit; background: var(--night-2); }
+    .portrait span { position: relative; z-index: 1; font-family: "Unbounded"; font-weight: 800; font-size: clamp(4rem, 9vw, 7rem); background: linear-gradient(135deg, var(--violet), var(--orchid)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @keyframes morph { 0%,100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; } 33% { border-radius: 61% 39% 36% 64% / 56% 61% 39% 44%; } 66% { border-radius: 37% 63% 51% 49% / 37% 35% 65% 63%; } }
+    @keyframes hue { to { filter: hue-rotate(360deg); } }
+
+    /* Contact */
+    .contact { text-align: center; padding: 160px 0 140px; overflow: hidden; }
+    .contact h2 { margin: 0 auto; max-width: 13ch; font-size: clamp(2.6rem, 7vw, 5.6rem); }
+    .contact h2 span { background: linear-gradient(90deg, var(--violet), var(--orchid), var(--sun)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .contact .lede { margin: 26px auto 44px; }
+    .contact .glow { position: absolute; width: 700px; height: 700px; left: 50%; top: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(168,85,247,.35), transparent 65%); z-index: -1; animation: pulse 6s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: translate(-50%,-50%) scale(1.15); opacity: .7; } }
+    .socials { display: flex; justify-content: center; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+    .socials a { text-decoration: none; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(239,230,255,.3); color: var(--haze); font-size: .95rem; transition: all .2s; }
+    .socials a:hover { color: #fff; border-color: var(--orchid); background: rgba(255,79,216,.12); }
+
+    footer { padding: 30px 0 40px; color: var(--haze); font-size: .88rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Cursor glow */
+    .cursor { position: fixed; width: 22px; height: 22px; border-radius: 50%; background: var(--orchid); mix-blend-mode: screen; pointer-events: none; z-index: 100; transform: translate(-50%,-50%); transition: width .25s, height .25s, background .25s; filter: blur(1px); opacity: 0; }
+    .cursor.big { width: 64px; height: 64px; background: rgba(92,200,255,.55); }
+
+    @media (max-width: 960px) {
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .proj, .proj.third { grid-column: span 6; }
+      .about { grid-template-columns: 1fr; gap: 40px; }
+      .portrait { max-width: 320px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .links li:not(:last-child) { display: none; }
+      .services { grid-template-columns: 1fr; }
+      section { padding: 96px 0; }
+      .proj { padding: 30px; min-height: 340px; }
+      .track span { font-size: 1.05rem; }
+    }
+    @media (hover: none) { .cursor { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="cursor" aria-hidden="true"></div>
 
-  <div class="container">
-
-    <div class="sidebar">
-      <div class="img">
-        <img class="self" src="./images/Sarah1.jpg">
-
-       <h1>Sarah Hermsen</h1>
-       <div class="tagline">
-         <h2>Technical skills and soft skills; I've got them both!  Don't let your competitor hire me first!  </h2>
-       </div>
-        <div class="contact">
-          <span><hr></span>
-          <h4 id="phone"><i class="fas fa-phone"></i>250-634-1714</h4>
-          <h4 id="email"><i class="fas fa-at"></i>sarahhermsen@gmail.com</h4>
-
-          <span class="links-contact"><a href="www.linkedin.com/in/sarah-hermsen-full-stack-web" target="_blank"><i class="fab fa-linkedin"></i>LinkedIn</a></span>
-          <div>
-            <span class="links-contact"><a href="https://github.com/HypnoMama" target="_blank"><i class="fab fa-github"></i>GitHub</a></span>
-          </div>
-
-
-        </div>
-
-
-         <div class="summary">
-            <h3>I am a full stack web developer looking to further enhance my skills while being an asset to your team. I found my passion when I began coding - and I can't get enough! </h3>
-            <br>
-            <h3>I love being challenged and can't rest until I've found the solution. As someone who not only has extensive experience in various executive level roles of non-profits and charities, but is also a Hypnotherapist and volunteer counsellor, I am a team player with excellent communication skills. </h3>
-
-       </div>
-
-      </div>
-
-    <div class="skills-header">
-      <h1 id="skills-header"><hr><i class="fas fa-graduation-cap"></i>Education</h1>
+  <nav id="nav">
+    <div class="wrap">
+      <a href="#top" class="mark"><i></i>Sarah Hermsen</a>
+      <ul class="links">
+        <li><a href="#build">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="cta">Let's talk</a></li>
+      </ul>
     </div>
+  </nav>
 
-      <div id="education">
-        <h2>Lighthouse Labs</h2>
-        <div class="education"><h3>July 2018 - September 2018</h3></div>
-
-        <h2>Horizon School of Hypnotherapy </h2>
-        <div class="education"><h3>Sept 2015 - June 2016</h3></div>
-
-          <h2>Gaia College/Royal Roads </h2>
-          <div class="education"><h3>Jan 2014 - November 2014</h3></div>
-          <h2>Vancouver Island University </h2>
-          <div class="education"><h3>September 2002 - June 2006</h3></div>
+  <header class="hero" id="top">
+    <canvas id="blob" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="hello">
+        <span class="pill"><span class="live" aria-hidden="true"></span>Open for new projects</span>
+        <span class="hey">Hey there, I'm <b>Sarah</b>! <span class="wave" aria-hidden="true">👋</span> Developer, team lead and maker of things that <span class="sparkle">sparkle</span>.</span>
+      </p>
+      <h1 class="name">Sarah<br>Hermsen</h1>
+      <p class="builds" aria-live="polite">I build <span class="typed">websites</span><span class="caret"></span></p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-hot">Start a project ✦</a>
+        <a href="#work" class="btn btn-line">See my work</a>
+      </div>
     </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </header>
 
+  <div class="ribbon" aria-hidden="true">
+    <div class="track">
+      <span>Flutter</span><span>Wix</span><span>Shopify</span><span>AI</span><span>JavaScript</span><span>HTML &amp; CSS</span><span>Python</span><span>C++</span><span>C#</span><span>Dart</span><span>React</span><span>Vue</span><span>Angular</span><span>WordPress</span>
+      <span>Flutter</span><span>Wix</span><span>Shopify</span><span>AI</span><span>JavaScript</span><span>HTML &amp; CSS</span><span>Python</span><span>C++</span><span>C#</span><span>Dart</span><span>React</span><span>Vue</span><span>Angular</span><span>WordPress</span>
     </div>
-
-    <div class="main-content">
-
-      <div class="skills-header">
-        <h1 class="skills-head"><hr><i class="fas fa-code"></i>Skills</h1>
-
-      </div>
-
-      <div class="skills">
-
-         <div class="work">
-          <div class="title-date">
-            <h3>Languages</h3>
-          </div>
-          <div class="work-description">
-           <p>Javascript, HTML5, CSS3 & SASS, Python, Ruby, and SQL </p>
-          </div>
-        </div>
-
-        <div class="work">
-          <div class="title-date">
-            <h3>Libraries & Frameworks</h3>
-            <h4></h2>
-          </div>
-          <div class="work-description">
-           <p>Node, Express, Ruby on Rails, React, JQuery, Babel, Knex, ActiveRecord, PSQL, Mongoose, Bootstrap, Semantic UI </p>
-          </div>
-        </div>
-
-        <div class="work">
-          <div class="title-date">
-            <h3>Other</h3>
-            <h4></h2>
-          </div>
-          <div class="work-description">
-           <p>Relational Databases - PostgreSQL, Non-Relational Databases - MongoDB, Websockets, Ajax, Git, GitHub, Responsive Design, pair-programming</p>
-          </div>
-        </div>
-
-      </div>
-
-
-      <div class="skills-header">
-        <h1 class="project-head skills-head"><hr><i class="fas fa-project-diagram"></i>Projects</h1>
-      </div>
-
-      <div class="projects">
-
-      <div class="work">
-          <div class="title-date">
-              <a class="links"href="https://github.com/HypnoMama/picquick" target="_blank">picQuik</a>
-          </div>
-          <div class="work-description">
-            <p>This mobile app allows a user to take a picture of raw food ingredients and returns them a list of recipes for those ingredients. The project was built with React Native front end and Node, Express and PostgreSQL the on back-end, and utilizes the Clarifai and Edamam APIs. This was a partnered project and I worked on all aspects of it, including setting up the server and database, deploying to heroku and working on the front-end.</p>
-          </div>
-        </div>
-
-       <div class="work">
-          <div class="title-date">
-             <a class="links"href="https://github.com/HypnoMama/Food-Pickup-Ordering-App" target="_blank">Food Pickup Ordering App</a>
-          </div>
-          <div class="work-description">
-            <p>This full stack web app for the fictitious Hungry Hippo restaurant alerts customers via text when their food is ready for pickup!  The project was built with Javascript, JQuery, HTML, CSS, SASS and Ajax on the front end and Node, Express and SQL on back-end, and utilizes the Twilio API. This was a group project and I worked on the server-side code as well the front-end functionality.</p>
-          </div>
-        </div>
-
-         <div class="work">
-          <div class="title-date">
-             <a class="links" href="https://github.com/HypnoMama/tweeter" target="_blank">Tweetr</a>
-          </div>
-          <div class="work-description">
-            <p>Tweetr is a simple, single page Twitter clone.  This project was built using HTML, CSS, Javascript, JQuery on the front end and Node, Express and MongoDB on the back-end. </p>
-          </div>
-        </div>
-
-         <div class="work">
-          <div class="title-date">
-             <a class="links" href="https://github.com/HypnoMama/TinyApp" target="_blank">TinyApp</a>
-          </div>
-          <div class="work-description">
-            <p>TinyApp is a full stack web application built with Node and Express that allows users to shorten long URLs (à la bit.ly)</p>
-          </div>
-        </div>
-
-
-      </div>
-
-      <div class="skills-header">
-        <h1 class="project-head skills-head"><hr><i class="fas fa-briefcase"></i></i>Work and Volunteer Experience</h1>
-
-      </div>
-      <div class="workT">
-
-        <div class="work">
-          <div class="title-date">
-            <h2>Office Assistant</h2>
-            <h4>September 2016 - June 2018</h4>
-          </div>
-          <div class="work-description">
-            <p>Working in the natural health industry for a distribution rep, I was responsible for helping to balance the needs between the distribution company, the product suppliers and the stores/naturopaths.  Duties included responding to emails, researching answers to various questions, organizing ad planners, and submitting various forms on time.  Also demoed various health products at a variety of health food stores.</p>
-          </div>
-        </div>
-
-        <div class="work">
-          <div class="title-date">
-            <h2>Registered Clinical Hypnotherapist</h2>
-            <h4>Sept 2015 - Present</h4>
-          </div>
-          <div class="work-description">
-            <p>As a registered Clinical Hypnotherapist I have my own hypnotherapy practice where I work with clients on a wide variety of issues such as smoking cessation, losing weight, depression, anxiety etc.  Working with clients involves being sensitive to their needs, allaying any misconceptions regarding hypnotherapy, scheduling around life and being able to set proper boundaries. In addition to the client side part of the business I am also responsible for the business side, upkeep on my office, taxes, billing etc.</p>
-          </div>
-        </div>
-
-        <div class="work">
-          <div class="title-date">
-            <h2>Secretary of Canadian Association for Counselling Hypnotherapists and Educators</h2>
-            <h4>May 2017 - Present</h4>
-          </div>
-          <div class="work-description">
-            <p>Responsible for creating the monthly agenda and taking minutes during the meeting and distributing them and any other necessary documents.  In the role of Secretary of the Board it is my duty to make sure the board members are fulfulling their roles and staying on task with various projects.  I work on various committees to further promote Hypnotherapy as a valid, science based treatment for mental health.</p>
-          </div>
-        </div>
-
-         <div class="work">
-          <div class="title-date">
-            <h2>Girl Guide Leader for Sparks and Brownies</h2>
-            <h4>Sept 2012 - Present</h4>
-          </div>
-          <div class="work-description">
-            <p>I have been a leader for both Sparks, girls aged 5-6 and Brownies, girls aged 7-9. In these roles I have responsible for helping to plan each weekly meeting, including buying supplies needed, as well as communicating with parents and district.  I have helped to plan and lead camps, including day camps and overnight camps and all the paperwork that goes along with that to ensure the girls' fun and safety. </p>
-          </div>
-        </div>
-
-
-         <div class="work">
-          <div class="title-date">
-            <h2>Countryside Preschool</h2>
-            <h2>President, Vice-President, Fundraising, Parent-helper</h2>
-            <h4>Jan 2012 - June 2017</h4>
-          </div>
-          <div class="work-description">
-            <p>In my children's 5.5 years at Countryside Preschool, a non-profit and registered charity, I took on many roles, including President, Vice President, Fundraising and Class-Rep. As Vp and Class Rep I was chair of the Personnel Committee and responsible for resolving various complaints and personnel issues between parents.  As President I was responsible for creating the agendas, chairing the meetings, faciliting votes and hiring a new ECE.</p>
-          </div>
-        </div>
-
-        <div class="work">
-          <div class="title-date">
-            <h2>College Pro Painting Franchisee</h2>
-            <h4>Sept 2006 - August 2007</h4>
-          </div>
-          <div class="work-description">
-            <p>After working for College Pro the previous summer as an exterior house painter I was accepted on as Franchisee running my own territory.  I was responsible for marketing my business, completing estimates on potential jobs, hiring and training painters, picking up paint and supplies, overseeing projects, budgeting for supplies, paying employees, billing customers and submitting payments to College Pro.  Before the season ramped up I was hired by College Pro to do recruitment at various Universities in BC and Alberta.</p>
-          </div>
-        </div>
-
-        <div class="work">
-          <div class="title-date">
-            <h2>Research Assistant at the Applied Environmental Research Lab</h2>
-            <h4>Sept 2003 - June 2005</h4>
-          </div>
-          <div class="work-description">
-            <p>As a university student with majors in biology and chemistry I was accepted as a research assistant to work in the analytical chemistry lab.  I worked here during school and over summers.  I gained valuable knowledge in research processes and skills, utilizing technologies such as High Performace Liquid Chromatography, Gas Chromatography and Membrane Introduction Mass Spectrometry.  I was required to sign an NDA to ensure our client's research remained private.</p>
-          </div>
-        </div>
-
-      </div>
-
-
-<!-- end of main -->
+  </div>
+  <div class="ribbon two" aria-hidden="true">
+    <div class="track">
+      <span>Websites</span><span>Online stores</span><span>Mobile apps</span><span>AI chatbots</span><span>Brand systems</span><span>Websites</span><span>Online stores</span><span>Mobile apps</span><span>AI chatbots</span><span>Brand systems</span>
+      <span>Websites</span><span>Online stores</span><span>Mobile apps</span><span>AI chatbots</span><span>Brand systems</span><span>Websites</span><span>Online stores</span><span>Mobile apps</span><span>AI chatbots</span><span>Brand systems</span>
     </div>
-
-
-
-  <!-- end -->
   </div>
 
+  <main>
+    <section id="build">
+      <div class="wrap">
+        <p class="kicker reveal">// what I build</p>
+        <h2 class="reveal">Whatever your idea needs to come alive.</h2>
+        <p class="lede reveal">Whether it's a polished site, a store that sells while you sleep, an app in your customers' pockets or an AI assistant that knows your business, I design it, build it and help you run it.</p>
+        <div class="services">
+          <div class="svc reveal" style="--c:#a855f7"><span class="glyph">🖥️</span><h3>Websites</h3><p>Custom builds in React, Vue or Angular, or WordPress and Wix sites you can update yourself.</p></div>
+          <div class="svc reveal" style="--c:#ff4fd8"><span class="glyph">🛍️</span><h3>Shopify stores</h3><p>Themes, product pages, digital downloads and a brand that feels the same everywhere.</p></div>
+          <div class="svc reveal" style="--c:#4ff0c3"><span class="glyph">📱</span><h3>Mobile apps</h3><p>iOS and Android from one Flutter codebase, from prototype to app-store launch.</p></div>
+          <div class="svc reveal" style="--c:#5cc8ff"><span class="glyph">✨</span><h3>AI tools</h3><p>Chatbots, smart features and automations that save you hours every week.</p></div>
+        </div>
+      </div>
+    </section>
 
+    <section id="work">
+      <div class="wrap">
+        <p class="kicker reveal">// selected work</p>
+        <h2 class="reveal">Things I've made.</h2>
+        <div class="projects">
+
+          <a class="proj wide p-flutter reveal" href="https://apps.apple.com/ca/app/webtma/id6474529938" target="_blank" rel="noopener">
+            <div class="orb"></div>
+            <div>
+              <span class="kind">Flutter app / team lead</span>
+              <h3>WebTMA</h3>
+              <p>The mobile app for TMA Systems' facility maintenance platform. Technicians at schools, hospitals, governments and companies use it to carry, update and complete their work orders in the field. I lead the team building it in Flutter, from architecture and code review to every release.</p>
+            </div>
+            <div class="tags"><span>Flutter</span><span>Dart</span><span>iOS + Android</span><span>Enterprise SaaS</span><span>Team lead</span></div>
+            <span class="go" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- EDIT: confirm the URL -->
+          <a class="proj p-dmh reveal" href="https://dancingmoonherbals.com" target="_blank" rel="noopener">
+            <div class="orb"></div>
+            <div>
+              <span class="kind">My own business / Shopify</span>
+              <h3>Dancing Moon Herbals</h3>
+              <p>An herbal education business I run: the Shopify store, classes and workshops, digital e-books and a full design system tying it all together.</p>
+            </div>
+            <div class="tags"><span>Shopify</span><span>Design system</span><span>E-books</span></div>
+            <span class="go" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="proj p-buds reveal" href="https://budscannabisbc.com" target="_blank" rel="noopener">
+            <div class="orb"></div>
+            <div>
+              <span class="kind">Client website</span>
+              <h3>Buds Cannabis</h3>
+              <p>I designed their website and connected it to Buddi, so customers can browse the live menu, place orders and log in to their accounts right on the site.</p>
+            </div>
+            <div class="tags"><span>Web design</span><span>Online ordering</span><span>Buddi integration</span></div>
+            <span class="go" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="proj wide p-charla reveal" href="#">
+            <div class="orb"></div>
+            <div>
+              <span class="kind">AI language app / personal project</span>
+              <h3>Charla con Lucia</h3>
+              <p>A Spanish-learning app I built because Duolingo couldn't go far enough. Lessons and conversation practice are shaped around what I actually want to say, powered by AI.</p>
+            </div>
+            <div class="tags"><span>AI</span><span>Conversation practice</span><span>Personalized learning</span></div>
+            <span class="go" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- HIDDEN until the site goes live: delete the word "hidden" below and add the URL -->
+          <a class="proj wide p-savannah reveal" href="#" target="_blank" rel="noopener" hidden>
+            <div class="orb"></div>
+            <div>
+              <span class="kind">Client website</span>
+              <h3>Savannah Hill Interiors</h3>
+              <p>[One line on the interior design site you built.]</p>
+            </div>
+            <div class="tags"><span>Web design</span><span>Portfolio site</span></div>
+            <span class="go" aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap">
+        <p class="kicker reveal">// toolbox</p>
+        <h2 class="reveal">I speak a lot of languages.</h2>
+        <p class="lede reveal">I pick the right tool for your project, not the one I happen to like best.</p>
+        <div class="stack-grid">
+          <div class="chip reveal"><b>Flutter</b><small>Mobile, team lead</small></div>
+          <div class="chip reveal"><b>Wix</b><small>DIY-friendly sites</small></div>
+          <div class="chip reveal"><b>Shopify</b><small>E-commerce</small></div>
+          <div class="chip reveal"><b>AI</b><small>Chatbots &amp; automation</small></div>
+          <div class="chip reveal"><b>JavaScript</b><small>Everything web</small></div>
+          <div class="chip reveal"><b>HTML &amp; CSS</b><small>Pixel-perfect</small></div>
+          <div class="chip reveal"><b>Python</b><small>Scripts, AI &amp; data</small></div>
+          <div class="chip reveal"><b>C++</b><small>Software</small></div>
+          <div class="chip reveal"><b>C#</b><small>Software &amp; .NET</small></div>
+          <div class="chip reveal"><b>Dart</b><small>Mobile</small></div>
+          <div class="chip reveal"><b>React</b><small>Web apps</small></div>
+          <div class="chip reveal"><b>Vue</b><small>Web apps</small></div>
+          <div class="chip reveal"><b>Angular</b><small>Web apps</small></div>
+          <div class="chip reveal"><b>WordPress</b><small>CMS sites</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <p class="kicker reveal">// about me</p>
+          <h2 class="reveal">Developer. Team lead. Business owner.</h2>
+          <p class="reveal">By day I <strong>lead a team building a Flutter mobile app</strong>. I also run my own business, <strong>Dancing Moon Herbals</strong>, so I know what it's like to need a website that actually brings in customers.</p>
+          <p class="reveal">I've built with Flutter, Wix, Shopify, React, Vue, Angular and WordPress, I write JavaScript, Python, C++ and C#, and I use AI to build smarter things faster, like the Spanish tutor app I made for myself.</p>
+          <p class="reveal">I'm based in <strong>Victoria, BC</strong>. When I'm not coding, I'm probably scuba diving somewhere warm, travelling, hunting down great food, reading, learning about herbal medicine, or with my family. I also love strategy board games, and the stranger and less known they are, the better.</p>
+        </div>
+        <div class="portrait reveal" aria-hidden="true"><span>SH</span></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="reveal">Let's build something <span>amazing</span>.</h2>
+        <p class="lede reveal">Tell me about your idea. I'll reply within a couple of days with thoughts and next steps.</p>
+        <a href="mailto:sarahhermsen@gmail.com" class="btn btn-hot reveal">Email me ✦</a>
+        <div class="socials reveal">
+          <a href="mailto:sarahhermsen@gmail.com">sarahhermsen@gmail.com</a>
+          <a href="https://github.com/HypnoMama" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/sarah-hermsen-full-stack-web/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© <span id="yr">2026</span> Sarah Hermsen · Victoria, BC</span><span>Built by hand, with a lot of purple.</span></div>
+  </footer>
+
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Nav background on scroll
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+    // Typing effect
+    const words = ['websites', 'Shopify stores', 'Flutter apps', 'AI chatbots', 'WordPress sites', 'React apps', 'brands that pop'];
+    const el = document.querySelector('.typed');
+    if (!reduce) {
+      let w = 0, i = words[0].length, del = true;
+      const tick = () => {
+        const word = words[w];
+        i += del ? -1 : 1;
+        el.textContent = word.slice(0, i);
+        let delay = del ? 45 : 85;
+        if (!del && i === word.length) { del = true; delay = 1600; }
+        else if (del && i === 0) { del = false; w = (w + 1) % words.length; delay = 250; }
+        setTimeout(tick, delay);
+      };
+      setTimeout(tick, 1800);
+    }
+
+    // Scroll reveal
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach((r, k) => { r.style.transitionDelay = (k % 4) * 80 + 'ms'; io.observe(r); });
+
+    // Cursor glow
+    const cur = document.querySelector('.cursor');
+    let mx = innerWidth / 2, my = innerHeight / 2;
+    addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY;
+      cur.style.opacity = 1; cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+      cur.classList.toggle('big', !!e.target.closest('a, .chip, .svc'));
+    });
+
+    // Liquid gradient blobs
+    const c = document.getElementById('blob'), x = c.getContext('2d');
+    let W, H, dpr = Math.min(devicePixelRatio || 1, 2);
+    const size = () => { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener('resize', size);
+    const blobs = [
+      { col: [124, 58, 237], r: .55, sx: .00021, sy: .00017, ox: .72, oy: .38 },
+      { col: [255, 79, 216], r: .42, sx: .00016, sy: .00023, ox: .82, oy: .7 },
+      { col: [168, 85, 247], r: .48, sx: .00012, sy: .00014, ox: .45, oy: .2 },
+      { col: [79, 240, 195], r: .22, sx: .00027, sy: .0002, ox: .9, oy: .25 },
+      { col: [92, 200, 255], r: .18, sx: .00019, sy: .00029, ox: .6, oy: .85 }
+    ];
+    let fx = .7, fy = .5;
+    const draw = t => {
+      fx += ((mx / W) - fx) * .03; fy += ((my / H) - fy) * .03;
+      x.globalCompositeOperation = 'source-over';
+      x.fillStyle = '#14072a'; x.fillRect(0, 0, W, H);
+      x.globalCompositeOperation = 'lighter';
+      const m = Math.max(W, H);
+      blobs.forEach((b, k) => {
+        const px = (b.ox + Math.sin(t * b.sx + k) * .14 + (fx - .5) * .12 * (k % 2 ? 1 : -1)) * W;
+        const py = (b.oy + Math.cos(t * b.sy + k * 2) * .16 + (fy - .5) * .1) * H;
+        const r = b.r * m * (1 + Math.sin(t * .0006 + k) * .08);
+        const g = x.createRadialGradient(px, py, 0, px, py, r);
+        g.addColorStop(0, `rgba(${b.col},.55)`); g.addColorStop(.5, `rgba(${b.col},.18)`); g.addColorStop(1, `rgba(${b.col},0)`);
+        x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+      });
+      if (!reduce) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  })();
+  </script>
 </body>
 </html>
